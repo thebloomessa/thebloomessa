@@ -1,0 +1,379 @@
+.origin {
+  display: none;
+}
+html[data-arrival],
+html[data-arrival] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html[data-arrival] :is(.float, .consent, .skip, .deck) {
+  visibility: hidden;
+}
+html[data-arrival] .stage {
+  background: #020711;
+  perspective: none;
+}
+html[data-arrival] .stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#020711eb, #031026d9 50%, #020812ed),
+    url(/art/ocean.webp) left center/240% 100%;
+}
+html[data-arrival] .origin {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+}
+html[data-arrival="pending"] .origin {
+  background: radial-gradient(ellipse at 50% 64%, #071e382b, #0207116e 69%);
+}
+html[data-arrival="pending"] .origin:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  background: url(/mark.svg) center/contain no-repeat;
+}
+html[data-arrival] .stage:after,
+html[data-arrival] .intro {
+  opacity: var(--shade, 0) !important;
+}
+html[data-arrival="pending"] :is(.mast, .intro) {
+  visibility: hidden;
+}
+html[data-arrival] .stardust {
+  opacity: calc(0.57 + 0.43 * var(--shade, 0));
+}
+html[data-arrival] .mast {
+  transition: none;
+}
+@media (max-width: 760px) and (max-aspect-ratio: 2/3) {
+  html[data-arrival] .stage:before {
+    background-image: linear-gradient(#020711eb, #031026d9 50%, #020812ed), url(/art/mobile.webp);
+  }
+}
+html[data-arrival] .water {
+  transition: opacity 0.18s;
+}
+html[data-arrival] .poster {
+  background: #020711;
+}
+/* Show the quiet waterline immediately, before the live surface is ready.
+   The moon stays out of the shot until the card turns. */
+html[data-arrival] .vista:not(.revealed) .poster {
+  background: radial-gradient(ellipse at 50% 66%, #0c2848, #020711 65%);
+}
+html[data-arrival] .vista:not(.revealed) .poster img {
+  position: absolute;
+  bottom: 0;
+  height: 50%;
+  object-position: 68% bottom;
+  opacity: 0.42;
+  mask-image: linear-gradient(transparent, #000 41%);
+}
+html[data-arrival] .intro,
+html[data-arrival] .mast {
+  pointer-events: none;
+}
+.vista {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.still .vista {
+  bottom: 50%;
+}
+.still .vista .poster {
+  bottom: 0;
+}
+.skip-film {
+  position: absolute;
+  right: max(4vw, 18px);
+  bottom: max(4vh, env(safe-area-inset-bottom), 18px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  color: #f4f1e9;
+  text-shadow: 0 2px 5px #020711;
+  padding: 0 12px;
+}
+.skip-film svg {
+  transition: transform 0.32s;
+  color: #e6c990;
+}
+.skip-film:hover svg {
+  transform: translateX(6px);
+}
+.skip-film.initial-focus {
+  outline: none;
+}
+.skip-film:focus-visible:not(.initial-focus) {
+  outline: 1px solid #f2d9a4;
+  outline-offset: 3px;
+}
+.film-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+}
+.descent,
+.pool,
+.archive,
+.gateway {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.descent {
+  width: clamp(102px, 16svh, 206px);
+  transform-origin: center 94%;
+}
+.crystal {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 19px #5eaaff68);
+}
+.pool {
+  translate: -50% -50%;
+  top: 66%;
+  width: min(58svh, 72vw);
+  aspect-ratio: 1;
+  perspective: 900px;
+}
+.pool b {
+  position: absolute;
+  inset: 0;
+  border: 1.3px solid #efcf90;
+  box-shadow:
+    0 0 13px #ffd498ab,
+    inset 0 0 12px #e6e3d582;
+  border-radius: 50%;
+}
+.pool svg {
+  position: absolute;
+  width: 30%;
+  bottom: 47%;
+  left: 35%;
+  transform-origin: center 82%;
+  filter: drop-shadow(0 0 5px #91c7ff);
+}
+.pool i,
+.motes i {
+  position: absolute;
+  display: block;
+  background: #fae5ac;
+  box-shadow: 0 0 6px #e0ad6b;
+  border-radius: 50%;
+  width: 2px;
+  height: 2px;
+}
+.pool i {
+  top: 50%;
+  left: 50%;
+  background: radial-gradient(circle at 33% 22%, #fff, #9dd3ff 22%, #0f416a 64%, #cfe7ff);
+  width: 6px;
+  height: 7px;
+  box-shadow: 0 0 5px #70a3de;
+}
+.motes i:nth-child(3n) {
+  width: 1px;
+  height: 1px;
+  background: #d8edff;
+}
+.archive {
+  aspect-ratio: 7/12;
+  perspective: 1300px;
+}
+.relic,
+.binding,
+.foil,
+.reflection,
+.gilt,
+.gateway .plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 4% / 2.333%;
+}
+.relic {
+  transform-style: preserve-3d;
+}
+.binding,
+.reflection {
+  background: var(--night) url(/art/back.webp) center/cover;
+}
+.binding {
+  border: 1px solid #fff2c6;
+  box-shadow: 0 0 23px #ffde9c29;
+}
+.gilt {
+  box-shadow:
+    inset 0 0 0 2px #a9793f,
+    inset 0 0 0 3px #ffe0a399;
+}
+.reflection {
+  transform: translateY(104%) rotate(180deg);
+  mask-image: linear-gradient(transparent 65%, black);
+  filter: blur(2px);
+}
+.relic:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2.4%;
+  width: 4px;
+  height: 95%;
+  background: linear-gradient(#b38656, #fff9ce, #957240);
+  transform: translateX(-50%) rotateY(-90deg);
+  opacity: var(--edge, 0);
+}
+.dial {
+  position: absolute;
+  left: 0;
+  top: 20.83%;
+  width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 8px #cf985353);
+}
+.astrolabe,
+.sapphire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+}
+.sapphire {
+  width: 42%;
+  left: 29%;
+  top: 32%;
+  filter: drop-shadow(0 0 8px #72caff99);
+}
+.foil {
+  background: linear-gradient(
+      112deg,
+      transparent 39%,
+      #e3c98b20 43%,
+      #ffe2a45c 48%,
+      #fff4c050 49%,
+      transparent 59%
+    )
+    110% center / 340% 100%;
+  mix-blend-mode: screen;
+}
+.signature-line {
+  position: absolute;
+  inset: 105% -65% auto;
+  text-align: center;
+  line-height: 1;
+  font-family: Bloom, Georgia, serif;
+  font-size: clamp(22px, min(7vw, 4.2svh), 54px);
+  color: var(--paper);
+}
+.signature-line div,
+.inscription {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  text-indent: 0.13em;
+}
+.signature-line .ornament {
+  display: flex;
+  justify-content: center;
+  margin: 9px auto;
+}
+.signature-line .spark {
+  width: 10px;
+}
+.signature-line em {
+  display: block;
+  font-size: 0.67em;
+  color: #f1d5a3;
+}
+.gateway {
+  translate: none;
+  opacity: 0;
+  container-type: inline-size;
+}
+.plate {
+  border: 2px solid #f2d9a4;
+  background: linear-gradient(transparent 69%, #020919dc 83%, #020919f2);
+  box-shadow:
+    inset 0 0 20px #020711,
+    0 0 34px #f0da9630;
+  overflow: hidden;
+  color: #f2d9a4;
+  text-align: center;
+  font:
+    500 7.45cqw/1.08 Bloom,
+    Georgia,
+    serif;
+}
+.plate:before {
+  content: "";
+  position: absolute;
+  inset: 54% 0 0;
+  background:
+    linear-gradient(transparent, #03102388 48%, #020916),
+    url(/art/mobile.webp) center bottom/100% auto;
+  mask-image: linear-gradient(transparent, #000 51%);
+}
+.plate svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.inscription,
+.number {
+  position: absolute;
+  width: 100%;
+  bottom: 8.45%;
+  text-shadow: 0 1px 6px #020711;
+}
+.inscription em {
+  display: block;
+  font-size: 5.25cqw;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 2.2cqw;
+  color: #f1d9aa;
+}
+.number {
+  top: 5%;
+  bottom: auto;
+  letter-spacing: 0.15em;
+  font: 500 5.5cqw Body;
+}
+@media (max-width: 760px) {
+  .motes .extra {
+    display: none;
+  }
+  .descent {
+    width: min(32vw, 18svh);
+  }
+  .signature-line {
+    inset-inline: -22%;
+  }
+  .skip-film {
+    font-size: 12px;
+  }
+}
+@media (max-height: 510px) {
+  .signature-line {
+    font-size: 5.1svh;
+    inset-inline: -100%;
+  }
+  .signature-line .ornament {
+    margin: 3px auto;
+  }
+}
